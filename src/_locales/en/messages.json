@@ -1,0 +1,4 @@
+{
+  "extensionName": { "message": "Author Merge" },
+  "extensionDescription": { "message": "Merges name variants of the same author (e.g. “A. P. Miller” and “Andreas Peter Miller”) into one spelling, so citation styles no longer treat them as different people." }
+}

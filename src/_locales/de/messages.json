@@ -1,0 +1,4 @@
+{
+  "extensionName": { "message": "Autoren zusammenführen" },
+  "extensionDescription": { "message": "Führt Namensvarianten desselben Autors (z. B. „A. P. Müller“ und „Andreas Peter Müller“) zu einer Schreibweise zusammen, damit Zitierstile sie nicht mehr als verschiedene Personen behandeln." }
+}

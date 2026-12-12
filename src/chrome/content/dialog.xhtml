@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<?xml-stylesheet href="chrome://global/skin/global.css" type="text/css"?>
+<?xml-stylesheet href="chrome://authormerge/content/dialog.css" type="text/css"?>
+
+<window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+		xmlns:html="http://www.w3.org/1999/xhtml"
+		id="author-merge-window"
+		windowtype="zotero:author-merge"
+		data-l10n-id="author-merge-window"
+		width="900"
+		height="600"
+		persist="screenX screenY width height">
+
+	<linkset>
+		<html:link rel="localization" href="author-merge.ftl"/>
+	</linkset>
+
+	<script src="chrome://zotero/content/include.js"/>
+	<script src="chrome://authormerge/content/name-matching.js"/>
+	<script src="chrome://authormerge/content/merge-logic.js"/>
+	<script src="chrome://authormerge/content/history.js"/>
+	<script src="chrome://authormerge/content/dialog.js"/>
+
+	<vbox id="am-main" flex="1">
+		<html:div id="am-toolbar">
+			<html:div id="am-views">
+				<html:button data-view="groups" data-l10n-id="author-merge-view-groups"/>
+				<html:button data-view="authors" data-l10n-id="author-merge-view-authors"/>
+				<html:button data-view="history" data-l10n-id="author-merge-view-history"/>
+			</html:div>
+			<html:input id="am-filter" type="search" data-l10n-id="author-merge-filter"/>
+			<html:span id="am-status"/>
+		</html:div>
+
+		<html:div id="am-notice" role="status" hidden="hidden">
+			<html:span id="am-notice-text"/>
+			<html:button id="am-notice-undo" class="am-inline-button" hidden="hidden" data-l10n-id="author-merge-undo-button"/>
+		</html:div>
+
+		<html:div id="am-table-container">
+			<html:table id="am-groups-table">
+				<html:thead>
+					<html:tr>
+						<html:th class="am-check" data-l10n-id="author-merge-col-include"/>
+						<html:th class="am-check" data-l10n-id="author-merge-col-target"/>
+						<html:th data-l10n-id="author-merge-col-first"/>
+						<html:th class="am-count" data-l10n-id="author-merge-col-count"/>
+						<html:th data-l10n-id="author-merge-col-hint"/>
+					</html:tr>
+				</html:thead>
+			</html:table>
+
+			<html:table id="am-table" hidden="hidden">
+				<html:thead>
+					<html:tr>
+						<html:th data-l10n-id="author-merge-col-last"/>
+						<html:th data-l10n-id="author-merge-col-first"/>
+						<html:th class="am-count" data-l10n-id="author-merge-col-count"/>
+					</html:tr>
+				</html:thead>
+				<html:tbody id="am-rows"/>
+			</html:table>
+
+			<html:table id="am-history-table" hidden="hidden">
+				<html:thead>
+					<html:tr>
+						<html:th data-l10n-id="author-merge-col-date"/>
+						<html:th data-l10n-id="author-merge-col-change"/>
+						<html:th class="am-count" data-l10n-id="author-merge-col-count"/>
+						<html:th/>
+					</html:tr>
+				</html:thead>
+			</html:table>
+
+			<html:table id="am-preview-table" hidden="hidden">
+				<html:thead>
+					<html:tr>
+						<html:th data-l10n-id="author-merge-col-item"/>
+						<html:th data-l10n-id="author-merge-col-role"/>
+						<html:th data-l10n-id="author-merge-col-before"/>
+						<html:th data-l10n-id="author-merge-col-after"/>
+						<html:th data-l10n-id="author-merge-col-hint"/>
+					</html:tr>
+				</html:thead>
+			</html:table>
+		</html:div>
+
+		<html:div id="am-footer">
+			<html:button id="am-back" hidden="hidden" data-l10n-id="author-merge-back"/>
+			<html:button id="am-save" hidden="hidden" class="am-primary"/>
+			<html:span class="am-spacer"/>
+			<html:button id="am-close" data-l10n-id="author-merge-close"/>
+		</html:div>
+	</vbox>
+</window>

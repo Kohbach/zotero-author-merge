@@ -1,0 +1,162 @@
+#am-main {
+	padding: 8px;
+	gap: 8px;
+}
+
+#am-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+#am-views {
+	display: flex;
+	flex-shrink: 0;
+}
+
+#am-views button {
+	white-space: nowrap;
+}
+
+#am-views button[aria-pressed="true"] {
+	font-weight: bold;
+}
+
+#am-filter {
+	flex: 0 1 280px;
+	min-width: 120px;
+}
+
+#am-status {
+	flex: 1;
+	min-width: 0;
+	color: GrayText;
+}
+
+#am-table-container {
+	flex: 1;
+	overflow: auto;
+	border: 1px solid ThreeDShadow;
+}
+
+#am-table-container table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+table[hidden] {
+	display: none;
+}
+
+thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: Canvas;
+	text-align: start;
+	border-bottom: 1px solid ThreeDShadow;
+}
+
+th,
+td {
+	padding: 3px 8px;
+}
+
+#am-table tbody tr:nth-child(even) {
+	background: color-mix(in srgb, CanvasText 4%, Canvas);
+}
+
+.am-count {
+	text-align: end;
+	width: 6em;
+}
+
+.am-check {
+	width: 5.5em;
+	text-align: center;
+}
+
+.am-group th {
+	text-align: start;
+	padding-top: 10px;
+	border-bottom: 1px solid color-mix(in srgb, CanvasText 15%, Canvas);
+}
+
+.am-possible td {
+	color: GrayText;
+}
+
+.am-hint {
+	font-style: italic;
+}
+
+.am-empty {
+	padding: 16px 8px;
+	color: GrayText;
+}
+
+#am-footer {
+	display: flex;
+	gap: 8px;
+}
+
+#am-footer [hidden] {
+	display: none;
+}
+
+.am-spacer {
+	flex: 1;
+}
+
+.am-primary {
+	font-weight: bold;
+}
+
+#am-notice {
+	padding: 6px 10px;
+	border-radius: 4px;
+	background: color-mix(in srgb, #2e7d32 15%, Canvas);
+}
+
+#am-notice.am-error {
+	background: color-mix(in srgb, #c62828 15%, Canvas);
+}
+
+#am-notice[hidden],
+#am-notice-undo[hidden] {
+	display: none;
+}
+
+.am-group th {
+	vertical-align: middle;
+}
+
+.am-inline-button {
+	margin-inline-start: 16px;
+	font-weight: normal;
+}
+
+#am-preview-table tbody {
+	border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, Canvas);
+}
+
+#am-preview-table td {
+	vertical-align: top;
+}
+
+.am-title {
+	width: 40%;
+}
+
+.am-nowrap {
+	white-space: nowrap;
+}
+
+.am-before {
+	text-decoration: line-through;
+	color: GrayText;
+}
+
+.am-warning {
+	color: #b45309;
+}
