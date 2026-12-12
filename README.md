@@ -53,7 +53,7 @@ Currently the plugin works on *My Library* only.
 The plugin is plain JavaScript without a build step.
 
 - `src/`: plugin files (contents of the `.xpi`)
-- `tests/`: tests for the matching and merge logic, run with `node --test tests/`
+- `tests/`: tests for the matching and merge logic, run with `node --test tests/*.test.js`
 - `scripts/build.ps1`: builds `build/author-merge-<version>.xpi` and `build/updates.json` (PowerShell 7)
 - `scripts/dev-setup.ps1`, `dev-start.ps1`: set up and start a separate Zotero test profile on Windows that loads the plugin directly from `src/`
 
@@ -126,7 +126,7 @@ Bisher bearbeitet das Plugin nur *Meine Bibliothek*.
 Das Plugin ist reines JavaScript ohne Build-Schritt.
 
 - `src/`: Plugin-Dateien (Inhalt der `.xpi`)
-- `tests/`: Tests der Gruppierungs- und Zusammenführungslogik, Aufruf mit `node --test tests/`
+- `tests/`: Tests der Gruppierungs- und Zusammenführungslogik, Aufruf mit `node --test tests/*.test.js`
 - `scripts/build.ps1`: baut `build/author-merge-<version>.xpi` und `build/updates.json` (PowerShell 7)
 - `scripts/dev-setup.ps1`, `dev-start.ps1`: richten unter Windows ein eigenes Zotero-Testprofil ein, das das Plugin direkt aus `src/` lädt, und starten es
 
