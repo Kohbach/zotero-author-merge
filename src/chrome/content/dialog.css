@@ -1,6 +1,8 @@
 #am-main {
 	padding: 8px;
 	gap: 8px;
+	/* Without this the box grows with its content instead of the window. */
+	min-height: 0;
 }
 
 #am-toolbar {
@@ -34,7 +36,10 @@
 }
 
 #am-table-container {
-	flex: 1;
+	/* min-height: 0 lets the list shrink below its content height and scroll;
+	   by default a flex item is at least as tall as its content. */
+	flex: 1 1 0;
+	min-height: 0;
 	overflow: auto;
 	border: 1px solid ThreeDShadow;
 }
