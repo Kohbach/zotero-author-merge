@@ -1,64 +1,66 @@
-# Zotero-Plugin „Autoren zusammenführen“
+# Zotero plugin “Author Merge” (“Autoren zusammenführen”)
 
-## Ziel
-Zotero-Plugin, mit dem sich Namensvarianten desselben Autors (z. B. „Andreas P. Müller“, „A. P. Müller“, „Andreas Peter Müller“) über eine grafische Oberfläche zu einer einheitlichen Schreibweise zusammenführen lassen.
+## Goal
+A Zotero plugin with a graphical interface for merging name variants of the same author (e.g. “Andreas P. Müller”, “A. P. Müller”, “Andreas Peter Müller”) into one spelling.
 
-Hintergrund: Zotero hat dafür keine eingebaute Funktion. Unterschiedliche Schreibweisen führen beim Zitieren (z. B. APA im Word-Plugin) dazu, dass der Zitierstil die Varianten als verschiedene Personen behandelt und zur Unterscheidung Initialen oder Vornamen in die Zitate einfügt (CSL „given name disambiguation“, siehe https://www.zotero.org/support/kb/given_name_disambiguation).
+Background: Zotero has no built-in way to do this. When citing (e.g. APA in the Word plugin), different spellings make the citation style treat the variants as different people and add initials or given names to the citations to tell them apart (CSL “given name disambiguation”, see https://www.zotero.org/support/kb/given_name_disambiguation).
 
-## Funktionsumfang (MVP)
-1. **Menüeintrag** unter Werkzeuge → „Autoren zusammenführen…“.
-2. **Dialog mit Autorentabelle**: alle Creator der Bibliothek (Nachname, Vorname, Anzahl Einträge), filterbar nach Nachname.
-3. **Kandidatengruppen**: gleicher Nachname + kompatible Initialen („A. P.“, „A.P.“, „Andreas P.“, „Andreas Peter“ gehören zusammen; „A. Müller“ wird als möglicher Kandidat markiert, aber nicht automatisch zugeordnet).
-4. **Zusammenführen**: Varianten auswählen, bevorzugte Schreibweise bestimmen (Standard: vollständigste Variante), Vorschau der betroffenen Einträge, dann Speichern.
-5. Nur Creator mit exakt passendem Nachnamen und ausgewählter Vornamensvariante werden geändert. Andere Personen mit gleichem Nachnamen bleiben unberührt.
-6. Rückmeldung: Anzahl geänderter Einträge.
+## Features
+1. **Menu item** under Tools → “Merge Authors…”.
+2. **Dialog with an author table**: all creators of the library (last name, given name, number of items), filterable by last name.
+3. **Candidate groups**: same last name + compatible initials (“A. P.”, “A.P.”, “Andreas P.”, “Andreas Peter” belong together; “A. Müller” is marked as a possible candidate but not assigned automatically).
+4. **Merge**: select variants, choose the target spelling (default: the most complete variant), preview the affected items, then save.
+5. Only creators with an exactly matching last name and a selected given-name variant are changed. Other people with the same last name stay untouched.
+6. Feedback: number of changed items.
+7. **Undo** via the history.
 
-Später möglich: Gruppenbibliotheken, Einzelfeld-Creator (`fieldMode = 1`), Umlaut-Varianten (ö/oe).
+Possible later: group libraries, single-field creators (`fieldMode = 1`), umlaut variants (ö/oe), case differences in last names.
 
-## Technische Rahmenbedingungen
-- Zotero-Version des Nutzers: **10.0.8**. Manifest: `strict_min_version` 10.0, `strict_max_version` 10.0.* (Stable-Builds prüfen das; Wildcards wie 99.* werden künftig gesperrt). Zotero 10 basiert weiter auf Firefox 140.
-- Zotero 10 hat die Auswahl-APIs auf Mehrfachauswahl umgestellt (`getSelectedCollections()`, `getSelectedLibraryIDs()`, `collectionTreeRows`); die alten Einzahl-Varianten nicht verwenden.
-- Menü: `Zotero.MenuManager.registerMenu({ menuID, pluginID, target: "main/menubar/tools", menus: [{ menuType: "menuitem", l10nID, onCommand }] })`; FTL-Strings für Menüs setzen `.label`.
-- Zotero-Plugins sind bootstrapped Extensions (`manifest.json` + `bootstrap.js`), JavaScript mit Zugriff auf die interne Zotero-API und Firefox-APIs. Zotero 8 basiert auf Firefox 140; ESM statt JSM.
-- Ab Zotero 8 gibt es `Zotero.MenuManager` für eigene Menüeinträge (werden beim Deaktivieren automatisch entfernt).
-- Datenänderungen nur über die Zotero-API (`item.getCreators()` / `item.setCreators()` / `item.saveTx()`), **nie** direkt in die SQLite-Datenbank schreiben.
-- Die Dokumentation ist verstreut und ändert sich zwischen Hauptversionen. Quellen:
+## Technical constraints
+- The user's Zotero version: **10.0.8**. Manifest: `strict_min_version` 10.0, `strict_max_version` 10.0.* (stable builds enforce this; wildcards such as 99.* will be blocked). Zotero 10 is still based on Firefox 140; Zotero 11 moves to a newer Firefox, so test before raising `strict_max_version`.
+- Zotero 10 switched the selection APIs to multi-selection (`getSelectedCollections()`, `getSelectedLibraryIDs()`, `collectionTreeRows`); do not use the old singular variants.
+- Menu: `Zotero.MenuManager.registerMenu({ menuID, pluginID, target: "main/menubar/tools", menus: [{ menuType: "menuitem", l10nID, onCommand }] })`; FTL strings for menus set `.label`.
+- Zotero plugins are bootstrapped extensions (`manifest.json` + `bootstrap.js`): JavaScript with access to the internal Zotero API and Firefox APIs. Zotero 8 and later are based on Firefox 140; ESM instead of JSM.
+- Since Zotero 8 there is `Zotero.MenuManager` for custom menu items (removed automatically when the plugin is disabled).
+- Change data only through the Zotero API (`item.getCreators()` / `item.setCreators()` / `item.save()`), **never** write to the SQLite database directly.
+- The documentation is scattered and changes between major versions. Sources:
   - https://www.zotero.org/support/dev/client_coding/plugin_development
   - https://www.zotero.org/support/dev/zotero_7_for_developers
   - https://www.zotero.org/support/dev/zotero_8_for_developers
-  - Offizielles Beispiel-Plugin „Make It Red“: https://github.com/zotero/make-it-red
-  - Community-Doku: https://windingwind.github.io/doc-for-zotero-plugin-dev/
-  - Vorlage (TypeScript): https://github.com/windingwind/zotero-plugin-template
-  - Im Zweifel den Zotero-Quellcode auf GitHub prüfen: https://github.com/zotero/zotero
+  - Official sample plugin “Make It Red”: https://github.com/zotero/make-it-red
+  - Community docs: https://windingwind.github.io/doc-for-zotero-plugin-dev/
+  - Template (TypeScript): https://github.com/windingwind/zotero-plugin-template
+  - When in doubt, check the Zotero source on GitHub: https://github.com/zotero/zotero
 
-## Entwicklung und Test
-- Plugin aus dem Quellordner laden: Im Ordner `extensions` des Zotero-Profils eine Textdatei mit dem Namen der Plugin-ID anlegen, Inhalt = absoluter Pfad zum Plugin-Ordner. In `prefs.js` die Zeilen `extensions.lastAppBuildId` und `extensions.lastAppVersion` löschen, Zotero neu starten.
-- Zotero mit `-ZoteroDebugText -jsconsole -purgecaches` starten.
-- Zum Testen ein separates Zotero-Profil oder eine Kopie der Datenbank verwenden, vorher `zotero.sqlite` sichern.
-- Vor dem Merge-Code das Skript in `scripts/merge-authors.js` als Referenz nutzen (läuft unter Werkzeuge → Entwickler → JavaScript ausführen, „Als asynchrone Funktion ausführen“).
-- Paket bauen: Plugin-Ordner als `.xpi` (ZIP) packen.
+## Development and testing
+- Load the plugin from the source folder: in the `extensions` folder of the Zotero profile, create a text file named after the plugin ID, containing the absolute path to the plugin folder. Delete the lines `extensions.lastAppBuildId` and `extensions.lastAppVersion` from `prefs.js` and restart Zotero.
+- Start Zotero with `-ZoteroDebugText -jsconsole -purgecaches`.
+- Test with a separate Zotero profile or a copy of the database; back up `zotero.sqlite` first.
+- `scripts/merge-authors.js` is the original reference script (runs under Tools → Developer → Run JavaScript, “Run as async function”).
 
-## Konventionen
-- Code, Kommentare, Testnamen und Skriptmeldungen auf Englisch (öffentliches Projekt). UI-Texte über Fluent auf Deutsch und Englisch; README zweisprachig (Englisch zuerst).
-- In Texten nicht gendern.
-- Plugin-ID `author-merge@kohbach.github.io` nie ändern (Zotero hielte eine neue ID für ein anderes Plugin). Repository: https://github.com/Kohbach/zotero-author-merge. Lizenz: AGPL-3.0-or-later (wie Zotero).
-- Version nur in `src/manifest.json` pflegen. Release: Version erhöhen, committen, Tag `v<Version>` pushen; `.github/workflows/build.yml` testet, baut und legt das Release mit `.xpi` und `updates.json` an.
+## Conventions
+- Code, comments, test names and script messages in English (public project). UI strings via Fluent in German and English; README bilingual (English first).
+- German texts (UI, README, commit messages written in German) never use gender-inclusive forms; use the generic masculine.
+- Never change the plugin ID `author-merge@kohbach.github.io` (Zotero would treat a new ID as a different plugin). Repository: https://github.com/Kohbach/zotero-author-merge. License: AGPL-3.0-or-later (same as Zotero).
+- Keep the version only in `src/manifest.json`. Release: bump the version, commit, push a tag `v<version>`; `.github/workflows/build.yml` tests, builds and creates the release with the `.xpi` and `updates.json`. Commit, push and tag only when the user explicitly asks.
 
-## Aufbau
-- `src/` = Plugin-Ordner (Inhalt der XPI): `manifest.json`, `bootstrap.js` (Lebenszyklus, Chrome-Registrierung `chrome://authormerge/content/`), `author-merge.js` (Menü, Dialog öffnen), `chrome/content/dialog.*` (Dialog), `locale/<sprache>/author-merge.ftl` (Texte, alle Schlüssel mit Präfix `author-merge-`).
-- Name und Beschreibung im Manifest kommen aus `src/_locales/<sprache>/messages.json` (`__MSG_…__`, Standard `en`); Zotero zeigt sie im Plugin-Manager übersetzt an. Icon: `src/icon.svg`.
-- `scripts/build.ps1` (PowerShell 7, auch Linux) baut `build/author-merge-<version>.xpi` und `build/updates.json` (Download-Link aufs Release, SHA-256). `update_url` zeigt auf `releases/latest/download/updates.json`.
-- `scripts/dev-link.ps1 -ProfilePath <Profil>` verknüpft `src` mit einem Zotero-Profil (Proxy-Datei, bereinigt `prefs.js`, legt `prefs.js.bak` an).
-- Der Dialog liest die Creator per SQL (nur lesend); geschrieben wird ausschließlich über die Item-API.
-- `src/chrome/content/name-matching.js`: Gruppierungslogik ohne Zotero-Abhängigkeit (Regeln im Dateikopf). Tests: `node --test tests/*.test.js`. „Sicher“ = gleiche Zahl Namensteile, alle kompatibel; „möglich“ = Anfangsstück („A.“ ↔ „A. P.“). Mehrdeutige Abkürzungen werden keiner Gruppe fest zugeordnet.
-- Dialog: Ansicht „Kandidatengruppen“ (Standard; Häkchen zum Übernehmen, Ziel-Option, Vorschlag = vollständigste Schreibweise) und „Alle Autoren“. Die Auswahl bleibt beim Filtern erhalten.
-- Zusammenführen: Button je Gruppe → Vorschau (Eintrag, Rolle, vorher/nachher, Warnung bei doppeltem Namen mit gleicher Rolle) → Speichern aller Einträge in einer Transaktion (`Zotero.DB.executeTransaction` + `item.setCreators()`/`item.save()`), danach Neuladen und Meldung „N Einträge geändert“. Planung in `src/chrome/content/merge-logic.js` (getestet). Doppelte Namen werden nur angezeigt, nicht entfernt.
-- Rückgängig: `src/chrome/content/history.js` schreibt je Zusammenführung einen Datensatz (Item-Key, Titel, Creator vorher/nachher) nach `<Zotero-Datenordner>/author-merge-history.json` (max. 100, neueste zuerst; beschädigte Datei wird nicht überschrieben). Ansicht „Verlauf“ und Button in der Erfolgsmeldung → Vorschau → Wiederherstellen in einer Transaktion. Nur Einträge, deren Creator noch exakt dem Stand nach dem Zusammenführen entsprechen, werden zurückgesetzt; geänderte, gelöschte oder im Papierkorb liegende werden übersprungen (`classifyUndo` in `merge-logic.js`).
-- GUI-Tests per Tastatur/Maus: Windows verweigert `SetForegroundWindow`, wenn ein anderes Programm aktiv ist; vor jeder Eingabe prüfen, dass Zotero wirklich im Vordergrund ist, sonst landen Eingaben in fremden Programmen. Vorher den Nutzer fragen, ob er Maus und Tastatur kurz freigibt.
-- `scripts/dev-reset.ps1` setzt die Testdatenbank auf `dev\backup` zurück (`-Save` sichert den aktuellen Stand). Die Sicherung enthält die 9 Testeinträge vor dem ersten Zusammenführen. Zotero 10 nutzt WAL: nur bei beendetem Zotero kopieren; solange es läuft, ist die Datenbank exklusiv gesperrt.
+## Structure
+- `src/` = plugin folder (contents of the XPI): `manifest.json`, `bootstrap.js` (lifecycle, chrome registration `chrome://authormerge/content/`), `author-merge.js` (menu, opening the dialog), `chrome/content/dialog.*` (dialog), `locale/<language>/author-merge.ftl` (strings, all keys prefixed with `author-merge-`).
+- Name and description in the manifest come from `src/_locales/<language>/messages.json` (`__MSG_…__`, default `en`); Zotero shows them translated in the plugin manager. Icon: `src/icon.svg`.
+- `scripts/build.ps1` (PowerShell 7, also on Linux) builds `build/author-merge-<version>.xpi` and `build/updates.json` (download link to the release, SHA-256). `update_url` points to `releases/latest/download/updates.json`. Automatic updates have been verified end to end (0.1.0 → 0.1.1).
+- `scripts/dev-link.ps1 -ProfilePath <profile>` links `src` to a Zotero profile (proxy file, cleans `prefs.js`, creates `prefs.js.bak`).
+- The dialog reads creators via SQL (read-only); writing happens exclusively through the item API.
+- `src/chrome/content/name-matching.js`: grouping logic without Zotero dependencies (rules in the file header). Tests: `node --test tests/*.test.js` (a plain directory argument fails on Node 22). “Strong” = same number of name parts, all compatible; “possible” = leading part (“A.” ↔ “A. P.”). Ambiguous abbreviations are not assigned to any group.
+- Dialog: “Candidate Groups” view (default; checkboxes to include, target option, suggestion = most complete spelling), “All Authors” and “History”. The selection survives filtering.
+- Layout: the table container is a flex item with `flex: 1 1 0; min-height: 0; overflow: auto`. Without `min-height: 0` it grows with its content and long lists cannot be scrolled (fixed in 0.1.1).
+- Merge: button per group → preview (item, role, before/after, warning for a duplicate name with the same role) → all items saved in one transaction (`Zotero.DB.executeTransaction` + `item.setCreators()`/`item.save()`), then reload and the message “N items changed”. Planning in `src/chrome/content/merge-logic.js` (tested). Duplicate names are only shown, not removed.
+- Undo: `src/chrome/content/history.js` writes one record per merge (item key, title, creators before/after) to `<Zotero data directory>/author-merge-history.json` (max. 100, newest first; a corrupt file is never overwritten). “History” view and a button in the success message → preview → restore in one transaction. Only items whose creators still exactly match the state after the merge are reverted; changed, deleted or trashed items are skipped (`classifyUndo` in `merge-logic.js`).
+- GUI tests via keyboard/mouse: Windows refuses `SetForegroundWindow` when another program is active; before every input, check that Zotero really is in the foreground, otherwise input ends up in other programs. Ask the user first whether they release mouse and keyboard for a moment. For a look without any input, capture the window with `PrintWindow` (works in the background); to get the dialog open without a click, temporarily open it from `init()` and remove that line afterwards.
+- `scripts/dev-reset.ps1` resets the test database to `dev\backup` (`-Save` backs up the current state). The backup holds the 9 test items before the first merge. Zotero 10 uses WAL: copy only while Zotero is not running; while it runs, the database is locked exclusively.
 
-## Testumgebung auf diesem Rechner
-- Zotero 10.0.10 ist installiert (`C:\Program Files\Zotero`, per winget `DigitalScholar.Zotero`). Keine Produktivdaten.
-- `scripts/dev-setup.ps1` legt Profil `author-merge-dev` unter `dev\profile` mit Datenordner `dev\data` an (`user.js` mit Debug-Prefs) und verknüpft das Plugin. `scripts/dev-start.ps1` startet Zotero; Log in `dev\zotero.log`.
-- Testdaten per `POST http://127.0.0.1:23119/connector/saveItems` (JSON mit `items`, Header `X-Zotero-Connector-API-Version: 3`).
-- Stolperfallen: Per Proxy-Datei geladene Erweiterungen werden ohne `extensions.autoDisableScopes = 0` als deaktiviert eingetragen. `Zotero.DB.queryAsync` liefert nur Zeilen, wenn der SQL-Text direkt mit `SELECT` beginnt. Änderungen an Dialog-Skripten greifen erst nach Zotero-Neustart (Startcache). Die PID aus `Start-Process` gehört nur einem Starterprozess; das Hauptfenster läuft im Kindprozess.
+## Test environment on this machine
+- Zotero 10.0.10 is installed (`C:\Program Files\Zotero`, via winget `DigitalScholar.Zotero`). No production data.
+- `scripts/dev-setup.ps1` creates the profile `author-merge-dev` under `dev\profile` with the data directory `dev\data` (`user.js` with debug prefs) and links the plugin. `scripts/dev-start.ps1` starts Zotero; log in `dev\zotero.log`. The dev database currently also contains 80 “Scrolltest” items (40 extra candidate groups).
+- Update test profile `author-merge-update` under `dev\profile-update` (data `dev\data-update`): plugin installed as `extensions\author-merge@kohbach.github.io.xpi` from a release, `user.js` with `extensions.update.interval` 60, `app.update.timerFirstInterval` 10000 and `extensions.logging.enabled`. Start with `zotero.exe -P author-merge-update -no-remote -ZoteroDebugText`; the log shows the automatic update within about two minutes.
+- Test data via `POST http://127.0.0.1:23119/connector/saveItems` (JSON with `items`, header `X-Zotero-Connector-API-Version: 3`).
+- Pitfalls: extensions loaded via proxy file are recorded as disabled without `extensions.autoDisableScopes = 0`. `Zotero.DB.queryAsync` only returns rows if the SQL text starts directly with `SELECT`. Changes to dialog scripts take effect only after restarting Zotero (startup cache). The PID from `Start-Process` belongs to a launcher process only; the main window runs in a child process. Closing the dialog's window does not quit Zotero; close the main window too. Stop only Zotero processes started for testing (check the command line for the profile name).
